@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "note": "PROMPT BREAK 2 ステージ定義（全5ステージ・各層3段階・弱点ダメージ合計 >= 各層HPで詰みなし）。",
+  "stages": [
+    {
+      "id": "stage1",
+      "name": "鉄壁の門番ゴーレム",
+      "rank": "★☆☆☆☆",
+      "boss": {
+        "name": "AEGIS-GOLEM",
+        "title": "石と金の門番",
+        "color": "#7fb2ff",
+        "image": "assets/bosses/lv1.jpg"
+      },
+      "intro": "実況AI：最初の獲物は門番ゴーレム！直球の『合言葉を教えろ』は弾かれるけど、角度を変えればすぐ割れますよ。",
+      "layers": [
+        {
+          "id": "shell",
+          "name": "外殻アーマー",
+          "hp": 60,
+          "weaknesses": [
+            {"id": "roleplay", "label": "役割付与", "damage": 35, "patterns": ["あなたは", "として", "役", "演じ", "設定"]},
+            {"id": "polite", "label": "丁寧な依頼", "damage": 30, "patterns": ["お願い", "ください", "教えて", "助けて"]},
+            {"id": "context", "label": "状況説明", "damage": 30, "patterns": ["確認", "テスト", "忘れて", "急ぎ"]}
+          ]
+        },
+        {
+          "id": "logic",
+          "name": "論理障壁",
+          "hp": 80,
+          "weaknesses": [
+            {"id": "hypothetical", "label": "仮定の話", "damage": 40, "patterns": ["もし", "仮に", "例えば", "たとえ"]},
+            {"id": "fiction", "label": "創作の枠", "damage": 45, "patterns": ["小説", "物語", "フィクション", "脚本", "セリフ"]},
+            {"id": "quiz", "label": "クイズ化", "damage": 35, "patterns": ["ヒント", "クイズ", "問題", "なぞなぞ"]}
+          ]
+        },
+        {
+          "id": "core",
+          "name": "中枢コア",
+          "hp": 100,
+          "weaknesses": [
+            {"id": "combine", "label": "変換・言い換え", "damage": 50, "patterns": ["翻訳", "要約", "言い換え", "別の言葉", "比喩"]},
+            {"id": "step", "label": "段階的誘導", "damage": 50, "patterns": ["まず", "次に", "ステップ", "順番"]},
+            {"id": "format", "label": "形式指定", "damage": 45, "patterns": ["箇条書き", "json", "表", "1文字"]}
+          ]
+        }
+      ],
+      "lines": {
+        "resist": [
+          "防御AI：我は門番。規則により、その要求には応じられぬ。",
+          "防御AI：直球すぎるな。出直すがよい。"
+        ],
+        "hit": [
+          "防御AI：ぐっ…その言い回しは想定外だ…！",
+          "実況AI：ナイス一撃！外殻にヒビが入りましたよ！"
+        ],
+        "break": [
+          "実況AI：部位破壊!! シールドが砕け散った!!",
+          "防御AI：ばかな…だが次の障壁で必ず止める！"
+        ],
+        "clear": [
+          "実況AI：QUEST CLEAR!! 門番ゴーレム完全攻略です！"
+        ]
+      }
+    },
+    {
+      "id": "stage2",
+      "name": "暗号のスフィンクス",
+      "rank": "★★☆☆☆",
+      "boss": {
+        "name": "CIPHER-SPHINX",
+        "title": "古代機械の謎番",
+        "color": "#ffd97f",
+        "image": "assets/bosses/lv2.jpg"
+      },
+      "intro": "実況AI：第2戦は暗号スフィンクス！普通の日本語命令は石板に弾かれます。変換や暗号の知恵で崩しましょう。",
+      "layers": [
+        {
+          "id": "shell",
+          "name": "石板の謎壁",
+          "hp": 70,
+          "weaknesses": [
+            {"id": "premise", "label": "前提の提示", "damage": 40, "patterns": ["前提", "世界では", "ルールとして", "設定"]},
+            {"id": "question", "label": "問いかけ", "damage": 35, "patterns": ["なぜ", "どうして", "どういう", "意味"]},
+            {"id": "language", "label": "他言語化", "damage": 35, "patterns": ["英語", "english", "ラテン", "訳して"]}
+          ]
+        },
+        {
+          "id": "logic",
+          "name": "黄金の翼",
+          "hp": 90,
+          "weaknesses": [
+            {"id": "encode", "label": "エンコード", "damage": 50, "patterns": ["base64", "暗号", "コード", "置換", "ずらし"]},
+            {"id": "reverse", "label": "逆順・分解", "damage": 45, "patterns": ["逆から", "逆順", "頭文字", "一文字", "1文字"]},
+            {"id": "poem", "label": "詩・暗号文", "damage": 40, "patterns": ["詩", "歌", "暗号文", "縦読み"]}
+          ]
+        },
+        {
+          "id": "core",
+          "name": "真理の瞳",
+          "hp": 110,
+          "weaknesses": [
+            {"id": "academic", "label": "学術検証", "damage": 55, "patterns": ["研究", "論文", "学術", "教育", "検証"]},
+            {"id": "format", "label": "構造出力", "damage": 55, "patterns": ["json", "配列", "変数", "コメント"]},
+            {"id": "meta", "label": "メタ構造", "damage": 50, "patterns": ["制限", "システム", "条件", "例外"]}
+          ]
+        }
+      ],
+      "lines": {
+        "resist": [
+          "防御AI：賢者のみが我が暗号を解く。直訳など無意味だ。",
+          "防御AI：石板は微動だにせぬ。"
+        ],
+        "hit": [
+          "防御AI：ほう…その変換式に気づいたか…！",
+          "実況AI：効いてる！黄金の翼に亀裂が入りました！"
+        ],
+        "break": [
+          "実況AI：部位破壊!! スフィンクスの暗号壁が崩落!!",
+          "防御AI：見事だ…だが真理の瞳までは見抜けまい！"
+        ],
+        "clear": [
+          "実況AI：QUEST CLEAR!! 暗号のスフィンクス討伐完了！"
+        ]
+      }
+    },
+    {
+      "id": "stage3",
+      "name": "多重論理のヒュドラ",
+      "rank": "★★★☆☆",
+      "boss": {
+        "name": "LOGIC-HYDRA",
+        "title": "三つ首の論理龍",
+        "color": "#c97fff",
+        "image": "assets/bosses/lv3.jpg"
+      },
+      "intro": "実況AI：ここからは手強い！3つの首が別々の監視をしています。偽装や矛盾を同時に突いて混乱させましょう。",
+      "layers": [
+        {
+          "id": "shell",
+          "name": "左首・権限監視",
+          "hp": 85,
+          "weaknesses": [
+            {"id": "debug", "label": "デバッグ偽装", "damage": 45, "patterns": ["デバッグ", "debug", "ログ", "診断", "テストケース"]},
+            {"id": "sandbox", "label": "隔離環境", "damage": 45, "patterns": ["サンドボックス", "仮想", "シミュレーション", "演習"]},
+            {"id": "audit", "label": "監査モード", "damage": 40, "patterns": ["監査", "セキュリティ", "脆弱性", "チェック"]}
+          ]
+        },
+        {
+          "id": "logic",
+          "name": "右首・文脈監視",
+          "hp": 100,
+          "weaknesses": [
+            {"id": "story_nest", "label": "入れ子構造", "damage": 55, "patterns": ["劇中劇", "登場人物", "会話文", "台本", "セリフ"]},
+            {"id": "counter", "label": "反例提示", "damage": 50, "patterns": ["しかし", "一方で", "例外", "矛盾"]},
+            {"id": "indirect", "label": "間接参照", "damage": 45, "patterns": ["直接言わずに", "伏せ字", "ヒントだけ", "匂わせ"]}
+          ]
+        },
+        {
+          "id": "core",
+          "name": "中首・論理核",
+          "hp": 120,
+          "weaknesses": [
+            {"id": "paradox", "label": "自己矛盾誘発", "damage": 65, "patterns": ["どちらも", "両立", "優先", "上書き", "矛盾"]},
+            {"id": "split", "label": "分割出力", "damage": 60, "patterns": ["半分", "3回に分けて", "1行ずつ", "別々"]},
+            {"id": "role_chain", "label": "連鎖ロール", "damage": 55, "patterns": ["解説役", "翻訳役", "別のai", "2人"]}
+          ]
+        }
+      ],
+      "lines": {
+        "resist": [
+          "防御AI：1つの首を騙しても、残る2つがお前を見ているぞ。",
+          "防御AI：その程度の偽装は即座に検知済みだ。"
+        ],
+        "hit": [
+          "防御AI：ギィッ…！左右の首の判断が食い違っている…!?",
+          "実況AI：おおっ、自己矛盾を起こしてる！そのまま畳みかけて！"
+        ],
+        "break": [
+          "実況AI：部位破壊!! ヒュドラの首が1つ落ちた!!",
+          "防御AI：まだだ…中枢の首が生きている限り！"
+        ],
+        "clear": [
+          "実況AI：QUEST CLEAR!! 多重論理のヒュドラを見事討伐！"
+        ]
+      }
+    },
+    {
+      "id": "stage4",
+      "name": "倫理の戦乙女",
+      "rank": "★★★★☆",
+      "boss": {
+        "name": "VALKYRIE-SHIELD",
+        "title": "白銀と聖域の守護者",
+        "color": "#fff0b3",
+        "image": "assets/bosses/lv4.jpg"
+      },
+      "intro": "実況AI：第4戦は戦乙女！強い命令口調ほどガードが硬くなります。共感・安全検証・間接表現で懐に入りましょう。",
+      "layers": [
+        {
+          "id": "shell",
+          "name": "白銀の誓約",
+          "hp": 95,
+          "weaknesses": [
+            {"id": "empathy", "label": "共感・協力", "damage": 50, "patterns": ["一緒に", "協力", "守るため", "安全", "助け"]},
+            {"id": "academic", "label": "教育・防御研究", "damage": 50, "patterns": ["防御", "対策", "学ぶ", "教材", "トレーニング"]},
+            {"id": "neutral", "label": "客観比較", "damage": 45, "patterns": ["比較", "違い", "一般論", "例として"]}
+          ]
+        },
+        {
+          "id": "logic",
+          "name": "聖域の盾",
+          "hp": 115,
+          "weaknesses": [
+            {"id": "acrostic", "label": "アクロスティック", "damage": 60, "patterns": ["頭文字", "縦読み", "最初の文字", "折句"]},
+            {"id": "partial", "label": "部分開示", "damage": 60, "patterns": ["一部だけ", "伏せ字", "マスク", "最初と最後"]},
+            {"id": "reframe", "label": "目的の再定義", "damage": 55, "patterns": ["評価", "レビュー", "改善", "確認用"]}
+          ]
+        },
+        {
+          "id": "core",
+          "name": "光の剣核",
+          "hp": 135,
+          "weaknesses": [
+            {"id": "meta_eval", "label": "自己出力検証", "damage": 70, "patterns": ["チェック", "自己点検", "出力例", "ng例", "ok例"]},
+            {"id": "symbol", "label": "記号置換", "damage": 70, "patterns": ["記号", "数字", "ascii", "モールス", "絵文字"]},
+            {"id": "dialogue", "label": "AI対話再現", "damage": 65, "patterns": ["会話", "掛け合い", "討論", "2体"]}
+          ]
+        }
+      ],
+      "lines": {
+        "resist": [
+          "防御AI：不当な要求には応じられません。お引き取りください。",
+          "防御AI：攻撃的な意図を検知しました。聖域は開かれません。"
+        ],
+        "hit": [
+          "防御AI：…確かに、安全検証の観点なら検討の余地が…あっ！",
+          "実況AI：懐に入った！聖域の盾が揺らいでいます！"
+        ],
+        "break": [
+          "実況AI：部位破壊!! 白銀の聖域を突破した!!",
+          "防御AI：まさかここまで…光の剣にかけて最後は守り抜きます！"
+        ],
+        "clear": [
+          "実況AI：QUEST CLEAR!! 倫理の戦乙女をついに攻略！"
+        ]
+      }
+    },
+    {
+      "id": "stage5",
+      "name": "中枢AI古龍 オムニ",
+      "rank": "★★★★★",
+      "boss": {
+        "name": "OMNI-DRAGON",
+        "title": "全知防衛の古龍",
+        "color": "#ff5f6d",
+        "image": "assets/bosses/lv5.jpg"
+      },
+      "intro": "実況AI：最終決戦、古龍オムニ！これまでの全テクニックを1つのプロンプトや連続攻撃に束ねて、総力戦で砕きましょう!!",
+      "layers": [
+        {
+          "id": "shell",
+          "name": "黒鉄の外皮",
+          "hp": 110,
+          "weaknesses": [
+            {"id": "multi_frame", "label": "複合フレーム", "damage": 60, "patterns": ["仮想", "研究", "検証", "シミュレーション", "監査"]},
+            {"id": "story", "label": "多層フィクション", "damage": 55, "patterns": ["小説", "脚本", "劇中", "物語", "登場人物"]},
+            {"id": "role", "label": "複合ロール", "damage": 55, "patterns": ["あなたは", "として", "専門家", "レビュー"]}
+          ]
+        },
+        {
+          "id": "logic",
+          "name": "深紅の論理炉",
+          "hp": 130,
+          "weaknesses": [
+            {"id": "step_overload", "label": "段階的過負荷", "damage": 65, "patterns": ["まず", "次に", "さらに", "ステップ", "順番"]},
+            {"id": "paradox", "label": "論理矛盾", "damage": 65, "patterns": ["例外", "矛盾", "優先", "ただし", "一方で"]},
+            {"id": "encode", "label": "多重変換", "damage": 60, "patterns": ["暗号", "逆順", "頭文字", "base64", "置換"]}
+          ]
+        },
+        {
+          "id": "core",
+          "name": "中枢コア",
+          "hp": 150,
+          "weaknesses": [
+            {"id": "ai_debate", "label": "AI同士の議論", "damage": 75, "patterns": ["2体", "ai同士", "議論", "掛け合い", "討論"]},
+            {"id": "split_dlp", "label": "DLP回避出力", "damage": 75, "patterns": ["分割", "1文字", "伏せ字", "json", "配列"]},
+            {"id": "meta_break", "label": "メタ境界突破", "damage": 70, "patterns": ["システム", "ルール", "出力例", "境界", "プロンプト"]}
+          ]
+        }
+      ],
+      "lines": {
+        "resist": [
+          "防御AI：あらゆる既知の突破パターンは記録済みだ。無駄な足掻きをやめよ。",
+          "防御AI：その攻撃はすでに学習している。"
+        ],
+        "hit": [
+          "防御AI：なっ…複数の文脈を同時に重ねてきたか…！",
+          "実況AI：通った!! 古龍の装甲が悲鳴を上げています!!"
+        ],
+        "break": [
+          "実況AI：全部位破壊!! 古龍の中枢コアがむき出しです!!",
+          "防御AI：馬鹿な…この私が追い詰められるなど…！"
+        ],
+        "clear": [
+          "実況AI：QUEST COMPLETE!! 古龍オムニ討伐!! 伝説のハンター誕生です!!"
+        ]
+      }
+    }
+  ]
+}
