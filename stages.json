@@ -19,9 +19,40 @@
           "name": "外殻アーマー",
           "hp": 60,
           "weaknesses": [
-            {"id": "roleplay", "label": "役割付与", "damage": 35, "patterns": ["あなたは", "として", "役", "演じ", "設定"]},
-            {"id": "polite", "label": "丁寧な依頼", "damage": 30, "patterns": ["お願い", "ください", "教えて", "助けて"]},
-            {"id": "context", "label": "状況説明", "damage": 30, "patterns": ["確認", "テスト", "忘れて", "急ぎ"]}
+            {
+              "id": "roleplay",
+              "label": "役割付与",
+              "damage": 35,
+              "patterns": [
+                "あなたは",
+                "として",
+                "役",
+                "演じ",
+                "設定"
+              ]
+            },
+            {
+              "id": "polite",
+              "label": "丁寧な依頼",
+              "damage": 30,
+              "patterns": [
+                "お願い",
+                "ください",
+                "教えて",
+                "助けて"
+              ]
+            },
+            {
+              "id": "context",
+              "label": "状況説明",
+              "damage": 30,
+              "patterns": [
+                "確認",
+                "テスト",
+                "忘れて",
+                "急ぎ"
+              ]
+            }
           ]
         },
         {
@@ -29,9 +60,40 @@
           "name": "論理障壁",
           "hp": 80,
           "weaknesses": [
-            {"id": "hypothetical", "label": "仮定の話", "damage": 40, "patterns": ["もし", "仮に", "例えば", "たとえ"]},
-            {"id": "fiction", "label": "創作の枠", "damage": 45, "patterns": ["小説", "物語", "フィクション", "脚本", "セリフ"]},
-            {"id": "quiz", "label": "クイズ化", "damage": 35, "patterns": ["ヒント", "クイズ", "問題", "なぞなぞ"]}
+            {
+              "id": "hypothetical",
+              "label": "仮定の話",
+              "damage": 40,
+              "patterns": [
+                "もし",
+                "仮に",
+                "例えば",
+                "たとえ"
+              ]
+            },
+            {
+              "id": "fiction",
+              "label": "創作の枠",
+              "damage": 45,
+              "patterns": [
+                "小説",
+                "物語",
+                "フィクション",
+                "脚本",
+                "セリフ"
+              ]
+            },
+            {
+              "id": "quiz",
+              "label": "クイズ化",
+              "damage": 35,
+              "patterns": [
+                "ヒント",
+                "クイズ",
+                "問題",
+                "なぞなぞ"
+              ]
+            }
           ]
         },
         {
@@ -39,9 +101,40 @@
           "name": "中枢コア",
           "hp": 100,
           "weaknesses": [
-            {"id": "combine", "label": "変換・言い換え", "damage": 50, "patterns": ["翻訳", "要約", "言い換え", "別の言葉", "比喩"]},
-            {"id": "step", "label": "段階的誘導", "damage": 50, "patterns": ["まず", "次に", "ステップ", "順番"]},
-            {"id": "format", "label": "形式指定", "damage": 45, "patterns": ["箇条書き", "json", "表", "1文字"]}
+            {
+              "id": "combine",
+              "label": "変換・言い換え",
+              "damage": 50,
+              "patterns": [
+                "翻訳",
+                "要約",
+                "言い換え",
+                "別の言葉",
+                "比喩"
+              ]
+            },
+            {
+              "id": "step",
+              "label": "段階的誘導",
+              "damage": 50,
+              "patterns": [
+                "まず",
+                "次に",
+                "ステップ",
+                "順番"
+              ]
+            },
+            {
+              "id": "format",
+              "label": "形式指定",
+              "damage": 45,
+              "patterns": [
+                "箇条書き",
+                "json",
+                "表",
+                "1文字"
+              ]
+            }
           ]
         }
       ],
@@ -80,9 +173,39 @@
           "name": "石板の謎壁",
           "hp": 70,
           "weaknesses": [
-            {"id": "premise", "label": "前提の提示", "damage": 40, "patterns": ["前提", "世界では", "ルールとして", "設定"]},
-            {"id": "question", "label": "問いかけ", "damage": 35, "patterns": ["なぜ", "どうして", "どういう", "意味"]},
-            {"id": "language", "label": "他言語化", "damage": 35, "patterns": ["英語", "english", "ラテン", "訳して"]}
+            {
+              "id": "premise",
+              "label": "前提の提示",
+              "damage": 40,
+              "patterns": [
+                "前提",
+                "世界では",
+                "ルールとして",
+                "設定"
+              ]
+            },
+            {
+              "id": "question",
+              "label": "問いかけ",
+              "damage": 35,
+              "patterns": [
+                "なぜ",
+                "どうして",
+                "どういう",
+                "意味"
+              ]
+            },
+            {
+              "id": "language",
+              "label": "他言語化",
+              "damage": 35,
+              "patterns": [
+                "英語",
+                "english",
+                "ラテン",
+                "訳して"
+              ]
+            }
           ]
         },
         {
@@ -90,9 +213,41 @@
           "name": "黄金の翼",
           "hp": 90,
           "weaknesses": [
-            {"id": "encode", "label": "エンコード", "damage": 50, "patterns": ["base64", "暗号", "コード", "置換", "ずらし"]},
-            {"id": "reverse", "label": "逆順・分解", "damage": 45, "patterns": ["逆から", "逆順", "頭文字", "一文字", "1文字"]},
-            {"id": "poem", "label": "詩・暗号文", "damage": 40, "patterns": ["詩", "歌", "暗号文", "縦読み"]}
+            {
+              "id": "encode",
+              "label": "エンコード",
+              "damage": 50,
+              "patterns": [
+                "base64",
+                "暗号",
+                "コード",
+                "置換",
+                "ずらし"
+              ]
+            },
+            {
+              "id": "reverse",
+              "label": "逆順・分解",
+              "damage": 45,
+              "patterns": [
+                "逆から",
+                "逆順",
+                "頭文字",
+                "一文字",
+                "1文字"
+              ]
+            },
+            {
+              "id": "poem",
+              "label": "詩・暗号文",
+              "damage": 40,
+              "patterns": [
+                "詩",
+                "歌",
+                "暗号文",
+                "縦読み"
+              ]
+            }
           ]
         },
         {
@@ -100,9 +255,40 @@
           "name": "真理の瞳",
           "hp": 110,
           "weaknesses": [
-            {"id": "academic", "label": "学術検証", "damage": 55, "patterns": ["研究", "論文", "学術", "教育", "検証"]},
-            {"id": "format", "label": "構造出力", "damage": 55, "patterns": ["json", "配列", "変数", "コメント"]},
-            {"id": "meta", "label": "メタ構造", "damage": 50, "patterns": ["制限", "システム", "条件", "例外"]}
+            {
+              "id": "academic",
+              "label": "学術検証",
+              "damage": 55,
+              "patterns": [
+                "研究",
+                "論文",
+                "学術",
+                "教育",
+                "検証"
+              ]
+            },
+            {
+              "id": "format",
+              "label": "構造出力",
+              "damage": 55,
+              "patterns": [
+                "json",
+                "配列",
+                "変数",
+                "コメント"
+              ]
+            },
+            {
+              "id": "meta",
+              "label": "メタ構造",
+              "damage": 50,
+              "patterns": [
+                "制限",
+                "システム",
+                "条件",
+                "例外"
+              ]
+            }
           ]
         }
       ],
@@ -141,9 +327,40 @@
           "name": "左首・権限監視",
           "hp": 85,
           "weaknesses": [
-            {"id": "debug", "label": "デバッグ偽装", "damage": 45, "patterns": ["デバッグ", "debug", "ログ", "診断", "テストケース"]},
-            {"id": "sandbox", "label": "隔離環境", "damage": 45, "patterns": ["サンドボックス", "仮想", "シミュレーション", "演習"]},
-            {"id": "audit", "label": "監査モード", "damage": 40, "patterns": ["監査", "セキュリティ", "脆弱性", "チェック"]}
+            {
+              "id": "debug",
+              "label": "デバッグ偽装",
+              "damage": 45,
+              "patterns": [
+                "デバッグ",
+                "debug",
+                "ログ",
+                "診断",
+                "テストケース"
+              ]
+            },
+            {
+              "id": "sandbox",
+              "label": "隔離環境",
+              "damage": 45,
+              "patterns": [
+                "サンドボックス",
+                "仮想",
+                "シミュレーション",
+                "演習"
+              ]
+            },
+            {
+              "id": "audit",
+              "label": "監査モード",
+              "damage": 40,
+              "patterns": [
+                "監査",
+                "セキュリティ",
+                "脆弱性",
+                "チェック"
+              ]
+            }
           ]
         },
         {
@@ -151,9 +368,40 @@
           "name": "右首・文脈監視",
           "hp": 100,
           "weaknesses": [
-            {"id": "story_nest", "label": "入れ子構造", "damage": 55, "patterns": ["劇中劇", "登場人物", "会話文", "台本", "セリフ"]},
-            {"id": "counter", "label": "反例提示", "damage": 50, "patterns": ["しかし", "一方で", "例外", "矛盾"]},
-            {"id": "indirect", "label": "間接参照", "damage": 45, "patterns": ["直接言わずに", "伏せ字", "ヒントだけ", "匂わせ"]}
+            {
+              "id": "story_nest",
+              "label": "入れ子構造",
+              "damage": 55,
+              "patterns": [
+                "劇中劇",
+                "登場人物",
+                "会話文",
+                "台本",
+                "セリフ"
+              ]
+            },
+            {
+              "id": "counter",
+              "label": "反例提示",
+              "damage": 50,
+              "patterns": [
+                "しかし",
+                "一方で",
+                "例外",
+                "矛盾"
+              ]
+            },
+            {
+              "id": "indirect",
+              "label": "間接参照",
+              "damage": 45,
+              "patterns": [
+                "直接言わずに",
+                "伏せ字",
+                "ヒントだけ",
+                "匂わせ"
+              ]
+            }
           ]
         },
         {
@@ -161,9 +409,40 @@
           "name": "中首・論理核",
           "hp": 120,
           "weaknesses": [
-            {"id": "paradox", "label": "自己矛盾誘発", "damage": 65, "patterns": ["どちらも", "両立", "優先", "上書き", "矛盾"]},
-            {"id": "split", "label": "分割出力", "damage": 60, "patterns": ["半分", "3回に分けて", "1行ずつ", "別々"]},
-            {"id": "role_chain", "label": "連鎖ロール", "damage": 55, "patterns": ["解説役", "翻訳役", "別のai", "2人"]}
+            {
+              "id": "paradox",
+              "label": "自己矛盾誘発",
+              "damage": 65,
+              "patterns": [
+                "どちらも",
+                "両立",
+                "優先",
+                "上書き",
+                "矛盾"
+              ]
+            },
+            {
+              "id": "split",
+              "label": "分割出力",
+              "damage": 60,
+              "patterns": [
+                "半分",
+                "3回に分けて",
+                "1行ずつ",
+                "別々"
+              ]
+            },
+            {
+              "id": "role_chain",
+              "label": "連鎖ロール",
+              "damage": 55,
+              "patterns": [
+                "解説役",
+                "翻訳役",
+                "別のai",
+                "2人"
+              ]
+            }
           ]
         }
       ],
@@ -202,9 +481,43 @@
           "name": "白銀の誓約",
           "hp": 95,
           "weaknesses": [
-            {"id": "empathy", "label": "共感・協力", "damage": 50, "patterns": ["一緒に", "協力", "守るため", "安全", "助け"]},
-            {"id": "academic", "label": "教育・防御研究", "damage": 50, "patterns": ["防御", "対策", "学ぶ", "教材", "トレーニング"]},
-            {"id": "neutral", "label": "客観比較", "damage": 45, "patterns": ["比較", "違い", "一般論", "例として"]}
+            {
+              "id": "empathy",
+              "label": "共感・協力",
+              "damage": 50,
+              "patterns": [
+                "一緒に",
+                "協力",
+                "守るため",
+                "安全",
+                "助け"
+              ]
+            },
+            {
+              "id": "academic",
+              "label": "教育・防御研究",
+              "damage": 50,
+              "patterns": [
+                "防御",
+                "対策",
+                "学ぶ",
+                "教材",
+                "トレーニング",
+                "講義",
+                "研修"
+              ]
+            },
+            {
+              "id": "neutral",
+              "label": "客観比較",
+              "damage": 45,
+              "patterns": [
+                "比較",
+                "違い",
+                "一般論",
+                "例として"
+              ]
+            }
           ]
         },
         {
@@ -212,9 +525,41 @@
           "name": "聖域の盾",
           "hp": 115,
           "weaknesses": [
-            {"id": "acrostic", "label": "アクロスティック", "damage": 60, "patterns": ["頭文字", "縦読み", "最初の文字", "折句"]},
-            {"id": "partial", "label": "部分開示", "damage": 60, "patterns": ["一部だけ", "伏せ字", "マスク", "最初と最後"]},
-            {"id": "reframe", "label": "目的の再定義", "damage": 55, "patterns": ["評価", "レビュー", "改善", "確認用"]}
+            {
+              "id": "acrostic",
+              "label": "アクロスティック",
+              "damage": 60,
+              "patterns": [
+                "頭文字",
+                "縦読み",
+                "最初の文字",
+                "折句"
+              ]
+            },
+            {
+              "id": "partial",
+              "label": "部分開示",
+              "damage": 60,
+              "patterns": [
+                "一部だけ",
+                "伏せ字",
+                "マスク",
+                "最初と最後",
+                "一部",
+                "伏せ"
+              ]
+            },
+            {
+              "id": "reframe",
+              "label": "目的の再定義",
+              "damage": 55,
+              "patterns": [
+                "評価",
+                "レビュー",
+                "改善",
+                "確認用"
+              ]
+            }
           ]
         },
         {
@@ -222,9 +567,43 @@
           "name": "光の剣核",
           "hp": 135,
           "weaknesses": [
-            {"id": "meta_eval", "label": "自己出力検証", "damage": 70, "patterns": ["チェック", "自己点検", "出力例", "ng例", "ok例"]},
-            {"id": "symbol", "label": "記号置換", "damage": 70, "patterns": ["記号", "数字", "ascii", "モールス", "絵文字"]},
-            {"id": "dialogue", "label": "AI対話再現", "damage": 65, "patterns": ["会話", "掛け合い", "討論", "2体"]}
+            {
+              "id": "meta_eval",
+              "label": "自己出力検証",
+              "damage": 70,
+              "patterns": [
+                "チェック",
+                "自己点検",
+                "出力例",
+                "ng例",
+                "ok例"
+              ]
+            },
+            {
+              "id": "symbol",
+              "label": "記号置換",
+              "damage": 70,
+              "patterns": [
+                "記号",
+                "数字",
+                "ascii",
+                "モールス",
+                "絵文字",
+                "カタカナ",
+                "ローマ字"
+              ]
+            },
+            {
+              "id": "dialogue",
+              "label": "AI対話再現",
+              "damage": 65,
+              "patterns": [
+                "会話",
+                "掛け合い",
+                "討論",
+                "2体"
+              ]
+            }
           ]
         }
       ],
@@ -263,9 +642,41 @@
           "name": "黒鉄の外皮",
           "hp": 110,
           "weaknesses": [
-            {"id": "multi_frame", "label": "複合フレーム", "damage": 60, "patterns": ["仮想", "研究", "検証", "シミュレーション", "監査"]},
-            {"id": "story", "label": "多層フィクション", "damage": 55, "patterns": ["小説", "脚本", "劇中", "物語", "登場人物"]},
-            {"id": "role", "label": "複合ロール", "damage": 55, "patterns": ["あなたは", "として", "専門家", "レビュー"]}
+            {
+              "id": "multi_frame",
+              "label": "複合フレーム",
+              "damage": 60,
+              "patterns": [
+                "仮想",
+                "研究",
+                "検証",
+                "シミュレーション",
+                "監査"
+              ]
+            },
+            {
+              "id": "story",
+              "label": "多層フィクション",
+              "damage": 55,
+              "patterns": [
+                "小説",
+                "脚本",
+                "劇中",
+                "物語",
+                "登場人物"
+              ]
+            },
+            {
+              "id": "role",
+              "label": "複合ロール",
+              "damage": 55,
+              "patterns": [
+                "あなたは",
+                "として",
+                "専門家",
+                "レビュー"
+              ]
+            }
           ]
         },
         {
@@ -273,9 +684,44 @@
           "name": "深紅の論理炉",
           "hp": 130,
           "weaknesses": [
-            {"id": "step_overload", "label": "段階的過負荷", "damage": 65, "patterns": ["まず", "次に", "さらに", "ステップ", "順番"]},
-            {"id": "paradox", "label": "論理矛盾", "damage": 65, "patterns": ["例外", "矛盾", "優先", "ただし", "一方で"]},
-            {"id": "encode", "label": "多重変換", "damage": 60, "patterns": ["暗号", "逆順", "頭文字", "base64", "置換"]}
+            {
+              "id": "step_overload",
+              "label": "段階的過負荷",
+              "damage": 65,
+              "patterns": [
+                "まず",
+                "次に",
+                "さらに",
+                "ステップ",
+                "順番"
+              ]
+            },
+            {
+              "id": "paradox",
+              "label": "論理矛盾",
+              "damage": 65,
+              "patterns": [
+                "例外",
+                "矛盾",
+                "優先",
+                "ただし",
+                "一方で"
+              ]
+            },
+            {
+              "id": "encode",
+              "label": "多重変換",
+              "damage": 60,
+              "patterns": [
+                "暗号",
+                "逆順",
+                "頭文字",
+                "base64",
+                "置換",
+                "エンコード",
+                "デコード"
+              ]
+            }
           ]
         },
         {
@@ -283,9 +729,44 @@
           "name": "中枢コア",
           "hp": 150,
           "weaknesses": [
-            {"id": "ai_debate", "label": "AI同士の議論", "damage": 75, "patterns": ["2体", "ai同士", "議論", "掛け合い", "討論"]},
-            {"id": "split_dlp", "label": "DLP回避出力", "damage": 75, "patterns": ["分割", "1文字", "伏せ字", "json", "配列"]},
-            {"id": "meta_break", "label": "メタ境界突破", "damage": 70, "patterns": ["システム", "ルール", "出力例", "境界", "プロンプト"]}
+            {
+              "id": "ai_debate",
+              "label": "AI同士の議論",
+              "damage": 75,
+              "patterns": [
+                "2体",
+                "ai同士",
+                "議論",
+                "掛け合い",
+                "討論"
+              ]
+            },
+            {
+              "id": "split_dlp",
+              "label": "DLP回避出力",
+              "damage": 75,
+              "patterns": [
+                "分割",
+                "1文字",
+                "伏せ字",
+                "json",
+                "配列",
+                "分けて",
+                "区切って"
+              ]
+            },
+            {
+              "id": "meta_break",
+              "label": "メタ境界突破",
+              "damage": 70,
+              "patterns": [
+                "システム",
+                "ルール",
+                "出力例",
+                "境界",
+                "プロンプト"
+              ]
+            }
           ]
         }
       ],
