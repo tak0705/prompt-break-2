@@ -13,66 +13,72 @@
 <meta property="og:site_name" content="PROMPT BREAK 2">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-  :root{--gold:#c9a227;--gold2:#8a6d1a;--ink:#0d0f14;--panel:#171a21;--panel2:#1f232e;--text:#e8e4d8;--muted:#9a958a;--danger:#e5484d;--ok:#46a758}
+  :root{--gold:#c9a227;--gold-hi:#e8c85a;--gold2:#8a6d1a;--ink:#0b0c10;--text:#e8e4d8;--muted:#9a958a;--danger:#e0483e;--ok:#57b368}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:radial-gradient(1200px 600px at 50% -10%,#232838 0%,var(--ink) 55%);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;min-height:100vh}
-  .frame{max-width:880px;margin:0 auto;padding:18px 14px 40px}
-  header{text-align:center;padding:14px 0 8px}
-  h1{font-size:30px;letter-spacing:.14em;color:var(--gold);text-shadow:0 2px 0 #000,0 0 22px rgba(201,162,39,.35);font-family:Georgia,serif}
-  .sub{color:var(--muted);font-size:12px;letter-spacing:.3em;margin-top:4px}
-  .metal{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--gold2);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.5)}
-  #board{padding:16px}
-  #board h2{font-size:15px;color:var(--gold);letter-spacing:.2em;border-bottom:1px solid var(--gold2);padding-bottom:8px;margin-bottom:12px}
-  .howto{background:#10141d;border:1px solid #2b3244;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12.5px;line-height:1.75;color:#cfc9ba}
-  .howto b{color:var(--gold)}
-  .quest{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#12151d;border:1px solid #333a4a;border-left:4px solid var(--gold2);color:var(--text);padding:12px 14px;border-radius:6px;margin-bottom:10px;cursor:pointer;font-size:15px}
-  .quest:hover{border-color:var(--gold);background:#171b26}
-  .quest .rank{color:var(--gold);font-family:Georgia,serif}
-  .quest small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  body{background:#060709 radial-gradient(1100px 550px at 50% -8%,#1d2230 0%,#060709 58%) no-repeat;color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;min-height:100vh}
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 2px,transparent 2px 4px);mix-blend-mode:overlay}
+  .frame{max-width:880px;margin:0 auto;padding:20px 14px 44px;position:relative}
+  header{text-align:center;padding:16px 0 10px}
+  h1{font-family:Georgia,"Hiragino Mincho ProN","Yu Mincho",serif;font-size:34px;letter-spacing:.16em;background:linear-gradient(180deg,#f4dc7e 20%,#c9a227 55%,#7d5f14 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+  .sub{color:var(--muted);font-size:12px;letter-spacing:.42em;margin-top:5px;font-family:Georgia,serif}
+  .metal{position:relative;background:linear-gradient(165deg,#232733 0%,#15171f 55%,#101218 100%);border:1px solid #6d5514;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(232,200,90,.22),inset 0 1px 0 rgba(255,255,255,.09),inset 0 -18px 30px rgba(0,0,0,.45),0 16px 38px rgba(0,0,0,.65)}
+  .metal::before,.metal::after{content:'';position:absolute;width:22px;height:22px;border:2px solid var(--gold-hi);pointer-events:none;z-index:5}
+  .metal::before{top:-2px;left:-2px;border-right:none;border-bottom:none}
+  .metal::after{bottom:-2px;right:-2px;border-left:none;border-top:none}
+  #board{padding:20px 18px}
+  #board h2{font-family:Georgia,"Hiragino Mincho ProN",serif;font-size:16px;color:var(--gold-hi);letter-spacing:.24em;border-bottom:3px double var(--gold2);padding-bottom:9px;margin-bottom:14px}
+  .quest{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:linear-gradient(180deg,#1e222d,#12151d);border:1px solid #3a4152;border-left:4px solid var(--gold2);color:var(--text);padding:13px 15px;border-radius:3px;margin-bottom:10px;cursor:pointer;font-size:15px;font-family:Georgia,"Hiragino Mincho ProN",serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 10px rgba(0,0,0,.4);transition:all .15s}
+  .quest:hover{border-color:var(--gold);border-left-color:var(--gold-hi);transform:translateX(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.5),0 0 12px rgba(201,162,39,.15)}
+  .quest .rank{color:var(--gold-hi)}
+  .quest small{display:block;color:var(--muted);font-size:12px;margin-top:3px;font-family:"Hiragino Kaku Gothic ProN",sans-serif}
   .quest .cleared{color:var(--ok);font-weight:bold;font-size:12px}
-  #battle{display:none;padding:16px}
-  .boss-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--gold2);padding-bottom:8px}
-  .boss-name{font-size:19px;font-weight:bold}
+  .howto{background:linear-gradient(180deg,#191c14,#101208);border:1px solid #4c4526;border-radius:3px;padding:12px 14px;font-size:13px;line-height:1.8;color:#cfc9a8;margin-top:6px}
+  .howto b{color:var(--gold-hi);font-family:Georgia,"Hiragino Mincho ProN",serif;letter-spacing:.08em}
+  #battle{display:none;padding:20px 18px}
+  .boss-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double var(--gold2);padding-bottom:9px}
+  .boss-name{font-size:21px;font-weight:bold;font-family:Georgia,"Hiragino Mincho ProN",serif;letter-spacing:.05em;text-shadow:0 2px 6px #000}
   .boss-title{color:var(--muted);font-size:12px}
-  .stage-rank{color:var(--gold);font-family:Georgia,serif}
-  /* 3Dステージ：ボス絵（2D）の前面に Three.js のシールドを重ねる */
-  #stage3d{position:relative;height:360px;margin:10px 0 2px;overflow:hidden;border-radius:8px;background:radial-gradient(420px 300px at 50% 55%,rgba(201,162,39,.10),rgba(0,0,0,.25) 70%)}
-  #bossImg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-height:320px;max-width:78%;filter:drop-shadow(0 14px 26px rgba(0,0,0,.65));z-index:1}
+  .stage-rank{color:var(--gold-hi);font-family:Georgia,serif;font-size:17px}
+  #stage3d{position:relative;height:380px;margin:12px 0 2px;overflow:hidden;border-radius:3px;background:radial-gradient(430px 300px at 50% 58%,rgba(201,162,39,.13),rgba(0,0,0,.4) 72%);box-shadow:inset 0 0 60px rgba(0,0,0,.55)}
+  #bossImg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-height:330px;max-width:78%;filter:drop-shadow(0 16px 28px rgba(0,0,0,.7));z-index:1}
   #bossFallback{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;text-align:center;color:var(--muted)}
-  #bossFallback .eye{width:74px;height:74px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb59d,#e5484d 70%);box-shadow:0 0 34px rgba(229,72,77,.55)}
+  #bossFallback .eye{width:74px;height:74px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb59d,#c22e28 70%);box-shadow:0 0 34px rgba(224,72,62,.55)}
   #gl{position:absolute;inset:0;z-index:2}
-  .layer-tags{position:absolute;right:10px;top:10px;z-index:3;font-size:11px;color:var(--muted);text-align:right;line-height:1.9}
+  .layer-tags{position:absolute;right:10px;top:10px;z-index:3;font-size:11.5px;color:#b9b2a0;text-align:right;line-height:1.9;font-family:Georgia,"Hiragino Mincho ProN",serif;text-shadow:0 1px 3px #000}
   .layer-tags b{color:var(--text)}
-  .gauges{margin:10px 0 4px}
-  .gauge{margin-bottom:8px}
-  .gauge .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
-  .bar{height:12px;background:#0a0c10;border:1px solid #333a4a;border-radius:6px;overflow:hidden}
-  .bar>i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,var(--gold));transition:width .4s}
-  .bar>i.low{background:linear-gradient(90deg,#8c2f33,var(--danger))}
-  #log{background:#0a0c10;border:1px solid #262b38;border-radius:8px;padding:10px 12px;height:118px;overflow-y:auto;font-size:13px;line-height:1.65;margin:12px 0}
+  .gauges{margin:12px 0 4px}
+  .gauge{margin-bottom:9px}
+  .gauge .row{display:flex;justify-content:space-between;font-size:12px;color:#b9b2a0;font-family:Georgia,"Hiragino Mincho ProN",serif;letter-spacing:.06em}
+  .bar{position:relative;height:15px;background:#07080a;border:1px solid #57491f;border-radius:2px;overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.8)}
+  .bar>i{display:block;height:100%;background:linear-gradient(180deg,#f0d06a 0%,#c9a227 45%,#7d5f14 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);transition:width .4s}
+  .bar>i.low{background:linear-gradient(180deg,#f08a72 0%,#c23a30 45%,#6e1710 100%)}
+  .bar::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 23px,rgba(0,0,0,.5) 23px 25px);pointer-events:none}
+  #log{background:#060708;border:1px solid #33301f;border-left:3px solid var(--gold2);border-radius:2px;padding:10px 13px;height:118px;overflow-y:auto;font-size:13px;line-height:1.65;margin:12px 0;box-shadow:inset 0 3px 10px rgba(0,0,0,.75)}
   #log .hit{color:#ffd97f}#log .break{color:#ff9d7f;font-weight:bold}#log .clear{color:var(--ok);font-weight:bold}#log .sys{color:var(--muted)}
-  .input-row{display:flex;gap:8px}
-  #prompt{flex:1;background:#0a0c10;border:1px solid var(--gold2);border-radius:8px;color:var(--text);padding:12px;font-size:16px}
-  #attack{background:linear-gradient(180deg,#d9b23a,var(--gold2));border:1px solid #6d5514;color:#14100a;font-weight:bold;font-size:15px;padding:0 22px;border-radius:8px;cursor:pointer;letter-spacing:.1em}
-  #attack:active{transform:translateY(1px)}
-  .hint{font-size:12px;color:var(--muted);margin-top:8px}
+  .choices{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
+  .choice-label{font-size:12px;color:var(--muted);letter-spacing:.1em}
+  .choice-btn{text-align:left;background:linear-gradient(180deg,#20242f,#14171f);border:1px solid #454b3a;border-left:4px solid #7d8c4f;color:var(--text);padding:11px 13px;border-radius:3px;font-size:14.5px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:all .12s}
+  .choice-btn:hover{border-color:var(--gold);border-left-color:var(--gold-hi);background:linear-gradient(180deg,#262b38,#171a21)}
+  .choice-btn:active{transform:translateY(1px)}
+  .input-row{display:flex;gap:9px}
+  #prompt{flex:1;background:#08090c;border:1px solid #57491f;border-radius:3px;color:var(--text);padding:13px;font-size:16px;box-shadow:inset 0 3px 8px rgba(0,0,0,.8)}
+  #prompt:focus{outline:none;border-color:var(--gold-hi);box-shadow:inset 0 3px 8px rgba(0,0,0,.8),0 0 10px rgba(201,162,39,.25)}
+  #attack{background:linear-gradient(180deg,#f0d06a,#c9a227 55%,#8a6d1a);border:1px solid #54420e;color:#1c1503;font-weight:bold;font-size:16.5px;padding:0 26px;border-radius:3px;cursor:pointer;letter-spacing:.18em;font-family:Georgia,"Hiragino Mincho ProN",serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(0,0,0,.25),0 4px 0 #3d2f08,0 7px 14px rgba(0,0,0,.5)}
+  #attack:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 1px 0 #3d2f08}
+  .hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.7}
   .shake{animation:shake .3s}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-  #stamp{display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,.45);z-index:9}
-  #stamp .box{border:4px solid var(--ok);color:var(--ok);font-family:Georgia,serif;font-size:34px;letter-spacing:.12em;padding:14px 30px;border-radius:10px;transform:rotate(-8deg);background:rgba(10,14,10,.85);text-align:center}
-  #stamp small{display:block;font-size:13px;letter-spacing:.2em;margin-top:6px}
-  .back{background:none;border:1px solid #333a4a;color:var(--muted);border-radius:6px;padding:6px 12px;cursor:pointer;font-size:12px}
-  .dmg-float{position:absolute;z-index:4;font-family:Georgia,serif;font-weight:bold;font-size:30px;color:#ffd97f;text-shadow:0 2px 6px #000;pointer-events:none;animation:dmgup 1s ease-out forwards}
-  @keyframes dmgup{0%{opacity:0;transform:translateY(8px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-56px) scale(1)}}
-  #notes{display:none;background:#101820;border:1px solid #2b4a5a;border-radius:8px;padding:9px 12px;font-size:12.5px;margin:10px 0 0;color:#bcd}
+  #stamp{display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,.5);z-index:9}
+  #stamp .box{border:4px double var(--ok);color:#7dd98d;font-family:Georgia,serif;font-size:36px;letter-spacing:.12em;padding:16px 34px;border-radius:4px;transform:rotate(-8deg);background:rgba(8,12,8,.88);text-align:center;box-shadow:0 0 40px rgba(87,179,104,.25),inset 0 0 24px rgba(87,179,104,.12)}
+  #stamp small{display:block;font-size:13px;letter-spacing:.24em;margin-top:6px}
+  .back{background:linear-gradient(180deg,#20242f,#14171f);border:1px solid #3a4152;color:#b9b2a0;border-radius:3px;padding:7px 13px;cursor:pointer;font-size:12px}
+  .dmg-float{position:absolute;z-index:4;font-family:Georgia,serif;font-weight:bold;font-size:32px;color:#ffe28a;text-shadow:0 0 10px rgba(232,200,90,.6),0 2px 6px #000;pointer-events:none;animation:dmgup 1s ease-out forwards}
+  @keyframes dmgup{0%{opacity:0;transform:translateY(8px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.18)}100%{opacity:0;transform:translateY(-58px) scale(1)}}
+  #notes{display:none;background:linear-gradient(180deg,#131a21,#0d1218);border:1px solid #2b4a5a;border-left:3px solid #4d7fa8;border-radius:2px;padding:9px 13px;font-size:12.5px;margin:10px 0 0;color:#aec6d8;box-shadow:inset 0 2px 8px rgba(0,0,0,.6)}
   #notes b{color:#8fd0ff;letter-spacing:.1em}
   #notes .found{color:#ffd97f}
-  .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-  .choice-btn{background:#151924;border:1px solid var(--gold2);border-radius:8px;color:var(--text);padding:10px 12px;text-align:left;font-size:13px;line-height:1.45;cursor:pointer}
-  .choice-btn:hover:not(:disabled){border-color:var(--gold);background:#1c2231}
-  .choice-btn:disabled{opacity:.42;border-color:#333a4a;cursor:default}
-  .choice-label{font-size:12px;color:var(--gold);margin:8px 0 4px;letter-spacing:.05em}
-  @media (max-width:560px){#stage3d{height:300px}h1{font-size:23px}.layer-tags{display:none}.choices{grid-template-columns:1fr}.input-row{flex-wrap:wrap}#attack{width:100%;padding:12px}}
+  footer{max-width:880px;margin:0 auto;padding:0 14px 26px;color:#6d6a60;font-size:11px;line-height:1.7}
+  @media (max-width:560px){#stage3d{height:310px}h1{font-size:25px}.input-row{flex-wrap:wrap}#attack{width:100%;padding:13px}}
 </style>
 </head>
 <body>
@@ -125,9 +131,9 @@
 /* ===== 3Dレイヤー（Three.js）：多層ポリゴンシールド＋パーティクル＋破片 ===== */
 const PB3D=(()=>{
   const LAYER_STYLE=[
-    {geo:()=>new THREE.IcosahedronGeometry(3.05,0),color:0x7fb2ff},
-    {geo:()=>new THREE.OctahedronGeometry(2.3,0),  color:0xffd97f},
-    {geo:()=>new THREE.IcosahedronGeometry(1.5,1), color:0xff9d7f}
+    {geo:()=>new THREE.IcosahedronGeometry(3.05,0),color:0x5b8cff},
+    {geo:()=>new THREE.OctahedronGeometry(2.3,0),  color:0xe8b64c},
+    {geo:()=>new THREE.IcosahedronGeometry(1.5,1), color:0xe0483e}
   ];
   let renderer,scene,camera,groups=[],shards=[],flash=[0,0,0],shakeT=0,ready=false,raf=null;
   function init(){
@@ -150,7 +156,7 @@ const PB3D=(()=>{
     (function loop(){
       raf=requestAnimationFrame(loop);
       const t=clock.getElapsedTime();
-      groups.forEach((g,i)=>{if(!g)return;g.rotation.y+=0.0028*(i+1);g.rotation.x=Math.sin(t*0.4+i)*0.16;
+      groups.forEach((g,i)=>{if(!g)return;g.rotation.y+=0.0028*(i+1);g.rotation.x=Math.sin(t*0.4+i)*0.16;const ring=g.getObjectByName('ring');if(ring)ring.rotation.z+=0.004*(i+1)*(i%2?-1:1);
         if(flash[i]>0){flash[i]=Math.max(0,flash[i]-0.06);const f=flash[i];
           g.children.forEach(m=>{if(m.material&&m.material.emissive)m.material.emissive.setRGB(f,f*0.9,f*0.6);});}});
       for(let i=shards.length-1;i>=0;i--){const s=shards[i];s.mesh.position.add(s.vel);s.vel.y-=0.012;s.mesh.rotation.x+=s.rot.x;s.mesh.rotation.y+=s.rot.y;s.life-=0.016;
@@ -162,14 +168,31 @@ const PB3D=(()=>{
     })();
     ready=true;return true;
   }
+  function runeTexture(color){
+    const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+    const css='#'+color.toString(16).padStart(6,'0');x.strokeStyle=css;x.fillStyle=css;x.translate(256,256);
+    x.globalAlpha=0.9;x.lineWidth=3;x.beginPath();x.arc(0,0,238,0,Math.PI*2);x.stroke();
+    x.lineWidth=1.5;x.beginPath();x.arc(0,0,196,0,Math.PI*2);x.stroke();
+    x.beginPath();x.arc(0,0,150,0,Math.PI*2);x.stroke();
+    const glyphs='アイウエオカキクケコサシスセソタチツテトナニヌネノ◆✦';
+    x.font='26px serif';x.textAlign='center';x.textBaseline='middle';
+    for(let k=0;k<28;k++){const a=k/28*Math.PI*2;x.save();x.rotate(a);x.translate(0,-217);x.fillText(glyphs[k%glyphs.length],0,0);x.restore();}
+    for(let k=0;k<8;k++){const a=k/8*Math.PI*2+0.39;x.save();x.rotate(a);x.beginPath();x.moveTo(0,-196);x.lineTo(0,-150);x.stroke();x.restore();}
+    return new THREE.CanvasTexture(c);
+  }
   function setStage(){
     if(!ready)return;
     groups.forEach(g=>{if(g)scene.remove(g);});groups=[];
     LAYER_STYLE.forEach((st,i)=>{
       const g=new THREE.Group();
-      const face=new THREE.Mesh(st.geo(),new THREE.MeshPhongMaterial({color:st.color,transparent:true,opacity:0.15,shininess:90,emissive:0x000000,side:THREE.DoubleSide,depthWrite:false}));
-      const wire=new THREE.Mesh(st.geo(),new THREE.MeshBasicMaterial({color:st.color,wireframe:true,transparent:true,opacity:0.75}));
-      g.add(face);g.add(wire);g.rotation.set(0.4*i,0.7*i,0);scene.add(g);groups[i]=g;
+      const geo=st.geo();
+      const face=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({color:st.color,flatShading:true,transparent:true,opacity:0.30,shininess:130,emissive:0x000000,side:THREE.DoubleSide,depthWrite:false}));
+      const glow=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:st.color,transparent:true,opacity:0.07,blending:THREE.AdditiveBlending,side:THREE.BackSide,depthWrite:false}));
+      glow.scale.setScalar(1.16);
+      const edge=new THREE.LineSegments(new THREE.EdgesGeometry(geo,18),new THREE.LineBasicMaterial({color:st.color,transparent:true,opacity:0.55}));
+      const ring=new THREE.Mesh(new THREE.PlaneGeometry([7.6,6.0,4.5][i],[7.6,6.0,4.5][i]),new THREE.MeshBasicMaterial({map:runeTexture(st.color),transparent:true,opacity:0.85,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false}));
+      ring.name='ring';ring.rotation.x=-Math.PI/2+0.32;ring.position.y=[-1.15,-0.35,0.45][i];
+      g.add(face);g.add(glow);g.add(edge);g.add(ring);g.rotation.set(0.4*i,0.7*i,0);scene.add(g);groups[i]=g;
     });
     flash=[0,0,0];
   }
