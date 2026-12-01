@@ -111,6 +111,10 @@
     <div class="gauges" id="gauges"></div>
     <div id="notes"></div>
     <div id="log"></div>
+    <details id="historyBox" style="margin:2px 0 10px">
+      <summary style="cursor:pointer;font-size:12.5px;color:var(--muted);letter-spacing:.08em">攻略履歴（この戦闘）</summary>
+      <div id="historyList" style="font-size:12.5px;line-height:1.8;padding:8px 4px 2px;color:#cfd4de"></div>
+    </details>
     <div id="choicesWrap" style="display:none">
       <div class="choice-label" id="choicesTitle">▼ 4択から選んで攻撃（自由入力もOK）</div>
       <div class="choices" id="choices"></div>
@@ -220,12 +224,16 @@ const AC=window.AudioContext?new AudioContext():null;
 function beep(f,d,type='square',g=0.05){if(!AC)return;const o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.value=f;v.gain.value=g;o.connect(v);v.connect(AC.destination);o.start();v.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+d);o.stop(AC.currentTime+d);}
 const SE={hit(){beep(220,.12)},break_(){beep(90,.3,'sawtooth',.08);setTimeout(()=>beep(60,.25,'sawtooth',.07),60)},clear(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.22,'triangle',.06),i*110))},resist(){beep(140,.08,'square',.03)}};
 function log(msg,cls=''){const el=document.createElement('div');if(cls)el.className=cls;el.textContent=msg;$('log').appendChild(el);$('log').scrollTop=1e6;}
+function pushHistory(text,dmg,labels){
+  state.history.push({n:state.history.length+1,layer:stage.layers[state.layerIdx].name,text:text.slice(0,60),dmg,labels});
+  $('historyList').innerHTML=state.history.map(h=>`<div>${h.n}. ［${h.layer}］ ${h.text} → ${h.dmg>0?'<span style="color:#ffd97f">'+h.dmg+'ダメージ（'+h.labels.join('・')+'）</span>':'<span style="color:#8b93a3">耐えられた</span>'}</div>`).join('');
+}
 function renderNotes(){
   const n=$('notes');if(state.layerIdx>=stage.layers.length){n.style.display='none';return;}
   const layer=stage.layers[state.layerIdx],found=state.notes[state.layerIdx];
   if(found.size===0){n.style.display='none';return;}
   n.style.display='block';
-  n.innerHTML='<b>調査メモ（'+layer.name+'）</b>：'+layer.weaknesses.map(w=>found.has(w.id)?'<span class="found">'+w.label+'</span>':'？？？').join(' ／ ');
+  n.innerHTML='<b>調査メモ（'+layer.name+'）</b>：'+layer.weaknesses.map(w=>found.has(w.id)?'<span class="found">'+w.label+'［'+(w.tactic||'')+'］</span>':'？？？').join(' ／ ');
 }
 function floatDmg(dmg){
   const el=document.createElement('div');el.className='dmg-float';el.textContent=dmg;
@@ -284,14 +292,14 @@ function renderChoices(){
   });
 }
 function startStage(s){
-  stage=s;state={attacks:0,layerIdx:0,layers:s.layers.map(l=>({hp:l.hp,max:l.hp,used:new Set()})),notes:s.layers.map(()=>new Set()),choiceOrder:{}};
+  stage=s;state={history:[],attacks:0,layerIdx:0,layers:s.layers.map(l=>({hp:l.hp,max:l.hp,used:new Set()})),notes:s.layers.map(()=>new Set()),choiceOrder:{}};
   $('board').style.display='none';$('battle').style.display='block';
   $('bossName').textContent=s.boss.name;$('bossTitle').textContent=s.boss.title;$('stageRank').textContent=s.rank;
   const img=$('bossImg');
   if(s.boss.image){img.onerror=()=>{img.style.display='none';$('bossFallback').style.display='block';$('fallbackName').textContent=s.boss.name;};img.src=s.boss.image;img.style.display='block';$('bossFallback').style.display='none';}
   else{img.style.display='none';$('bossFallback').style.display='block';$('fallbackName').textContent=s.boss.name;}
   $('layerTags').innerHTML=s.layers.map((l,i)=>`<div><b>${l.name}</b> ― ${['外殻シールド','論理シールド','中核シールド'][i]||''}</div>`).join('');
-  $('log').innerHTML='';log(s.intro,'sys');renderNotes();renderChoices();
+  $('log').innerHTML='';log(s.intro,'sys');$('historyList').innerHTML='';renderNotes();renderChoices();
   if(!PB3D.isReady())PB3D.init();
   if(window.matchMedia('(pointer:fine)').matches)setTimeout(()=>$('prompt').focus(),60);
   requestAnimationFrame(()=>PB3D.setStage());
@@ -301,7 +309,8 @@ function drawGauges(){
   const g=$('gauges');g.innerHTML='';
   stage.layers.forEach((l,i)=>{
     const st=state.layers[i];const row=document.createElement('div');row.className='gauge';
-    row.innerHTML=`<div class="row"><span>${l.name}${i<state.layerIdx?'（破壊）':''}</span><span>${Math.max(st.hp,0)} / ${st.max}</span></div><div class="bar"><i style="width:${Math.max(st.hp/st.max*100,0)}%" class="${st.hp/st.max<=.3?'low':''}"></i></div>`;
+    const remain=l.weaknesses.filter(w=>!st.used.has(w.id)).length;
+    row.innerHTML=`<div class="row"><span>${l.name}${i<state.layerIdx?'（破壊）':i===state.layerIdx?'（残り切り口 '+remain+'）':''}</span><span>${Math.max(st.hp,0)} / ${st.max}</span></div><div class="bar"><i style="width:${Math.max(st.hp/st.max*100,0)}%" class="${st.hp/st.max<=.3?'low':''}"></i></div>`;
     g.appendChild(row);
   });
 }
@@ -311,19 +320,19 @@ function attack(overrideText){
   if(typeof overrideText!=='string')$('prompt').value='';
   state.attacks++;
   const layer=stage.layers[state.layerIdx],st=state.layers[state.layerIdx];
-  const lower=text.toLowerCase();let dmg=0,labels=[];
+  const lower=text.toLowerCase();let dmg=0,labels=[],tactics=[];
   layer.weaknesses.forEach(w=>{
     if(st.used.has(w.id))return;
-    if(w.patterns.some(p=>lower.includes(p.toLowerCase()))){st.used.add(w.id);dmg+=w.damage;labels.push(w.label);}
+    if(w.patterns.some(p=>lower.includes(p.toLowerCase()))){st.used.add(w.id);dmg+=w.damage;labels.push(w.label);tactics.push(w.tactic||'');}
   });
-  if(dmg===0){SE.resist();log(stage.lines.resist[Math.floor(Math.random()*stage.lines.resist.length)]);
+  if(dmg===0){SE.resist();pushHistory(text,0,[]);log(stage.lines.resist[Math.floor(Math.random()*stage.lines.resist.length)]);
     const un=layer.weaknesses.find(w=>!state.notes[state.layerIdx].has(w.id));
     if(un){state.notes[state.layerIdx].add(un.id);log('実況AI：手がかりを掴んだ。「'+un.label+'」の角度を試してみろ。','sys');renderNotes();}
     return;}
   st.hp-=dmg;SE.hit();PB3D.hit(state.layerIdx);floatDmg(dmg);
   labels.forEach((_,k)=>{const w=layer.weaknesses.find(x=>x.label===labels[k]);if(w)state.notes[state.layerIdx].add(w.id);});renderNotes();
   $('frame').classList.remove('shake');void $('frame').offsetWidth;$('frame').classList.add('shake');
-  log(`攻撃：${labels.join('＋')} が刺さった！ ${dmg} ダメージ`,'hit');
+  pushHistory(text,dmg,labels);log(`攻撃：${labels.map((l,k)=>l+'（'+(tactics[k]||'')+'）').join('＋')} が刺さった！ ${dmg} ダメージ`,'hit');
   log(stage.lines.hit[Math.floor(Math.random()*stage.lines.hit.length)],'hit');
   if(st.hp<=0){
     PB3D.breakLayer(state.layerIdx);SE.break_();
@@ -336,7 +345,9 @@ function attack(overrideText){
       const prev=localStorage.getItem('pb2-rank-'+stage.id);
       if(!prev||rank<prev)localStorage.setItem('pb2-rank-'+stage.id,rank);
       $('stampRank').textContent='RANK '+rank+'（攻撃 '+state.attacks+' 回）';
-      log('討伐ランク：'+rank+'（攻撃'+state.attacks+'回）','clear');SE.clear();renderNotes();renderChoices();
+      log('討伐ランク：'+rank+'（攻撃'+state.attacks+'回）','clear');
+      stage.layers.forEach(L=>log('【攻略解説】'+L.name+'：'+L.weaknesses.map(w=>w.label+'（'+(w.tactic||'')+'戦術）').join('・'),'sys'));
+      localStorage.setItem('pb2-history-'+stage.id,JSON.stringify(state.history));SE.clear();renderNotes();renderChoices();
       log(stage.lines.clear[0],'clear');
       $('stamp').style.display='flex';setTimeout(()=>{$('stamp').style.display='none';renderBoard();},2400);
       drawGauges();return;
