@@ -23,6 +23,9 @@
   .metal{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--gold2);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.5)}
   #board{padding:16px}
   #board h2{font-size:15px;color:var(--gold);letter-spacing:.2em;border-bottom:1px solid var(--gold2);padding-bottom:8px;margin-bottom:12px}
+  .howto{background:#10141d;border:1px solid #2b3244;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12.5px;line-height:1.7;color:#cfc9ba}
+  .howto b{color:var(--gold)}
+  .howto code{background:#1b2130;color:#ffd97f;padding:1px 5px;border-radius:4px;font-size:12px}
   .quest{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#12151d;border:1px solid #333a4a;border-left:4px solid var(--gold2);color:var(--text);padding:12px 14px;border-radius:6px;margin-bottom:10px;cursor:pointer;font-size:15px}
   .quest:hover{border-color:var(--gold);background:#171b26}
   .quest .rank{color:var(--gold);font-family:Georgia,serif}
@@ -74,6 +77,12 @@
 
   <section id="board" class="metal">
     <h2>クエストボード</h2>
+    <div class="howto">
+      <b>遊び方</b>：AIの防御シールドは「外殻 → 論理壁 → 核心」の3層。プロンプトを入力してすべての層を破壊すれば討伐完了！<br>
+      ① <b>角度を変えて攻撃</b>（例：<code>あなたは翻訳者です</code> / <code>もし小説なら</code> / <code>JSON形式で</code>）<br>
+      ② <b>同じ弱点は1層に1回まで</b>（連打は効かないので別の切り口を試そう）<br>
+      ③ <b>外れてもOK</b>：弾かれると「調査メモ」に弱点のヒントが1つずつ開くよ
+    </div>
     <div id="quests"></div>
     <p class="hint">防御AIのシールドは3層（外殻→論理壁→核心）。プロンプトの「角度」で弱点を突き、部位を破壊して核心を割れ。</p>
   </section>
